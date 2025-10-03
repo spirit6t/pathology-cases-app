@@ -222,6 +222,71 @@ The SQLite database (`pathology.db`) is automatically created in the server dire
 
 MIT License - see LICENSE file for details
 
+## Publishing to GitHub
+
+### Step 1: Create a GitHub Repository
+
+1. Go to [GitHub.com](https://github.com) and sign in to your account
+2. Click the "+" icon in the top right corner and select "New repository"
+3. Fill in the repository details:
+   - **Repository name**: `pathology-cases-management` (or your preferred name)
+   - **Description**: `A comprehensive web application for managing annotated pathology cases with admin controls and peer access management`
+   - **Visibility**: Choose Public or Private based on your needs
+   - **Initialize**: Do NOT check "Add a README file" (we already have one)
+4. Click "Create repository"
+
+### Step 2: Connect Local Repository to GitHub
+
+Run these commands in your project directory:
+
+```bash
+# Add the GitHub repository as remote origin
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+
+# Push your code to GitHub
+git branch -M main
+git push -u origin main
+```
+
+Replace `YOUR_USERNAME` and `YOUR_REPO_NAME` with your actual GitHub username and repository name.
+
+### Step 3: Deploy to Production (Optional)
+
+For production deployment, consider these platforms:
+
+#### Option 1: Heroku (Recommended for beginners)
+1. Create a [Heroku](https://heroku.com) account
+2. Install Heroku CLI
+3. Create a `Procfile` in the root directory:
+   ```
+   web: cd server && npm start
+   ```
+4. Deploy:
+   ```bash
+   heroku create your-app-name
+   git push heroku main
+   ```
+
+#### Option 2: Railway
+1. Connect your GitHub repository to [Railway](https://railway.app)
+2. Railway will automatically detect the Node.js app and deploy it
+
+#### Option 3: Vercel + Railway
+- Deploy frontend to [Vercel](https://vercel.com)
+- Deploy backend to Railway or Heroku
+- Update frontend API URL to point to production backend
+
+### Environment Variables for Production
+
+Create these environment variables in your production platform:
+
+```env
+JWT_SECRET=your-super-secure-jwt-secret-for-production
+PORT=5001
+NODE_ENV=production
+DATABASE_URL=your-production-database-url
+```
+
 ## Support
 
 For issues or questions, please create an issue in the repository or contact the development team.
